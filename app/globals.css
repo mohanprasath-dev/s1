@@ -1,0 +1,188 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== CSS Custom Properties ===== */
+:root {
+  --primary: #0A2463;
+  --secondary: #1E96FC;
+  --accent: #3BF686;
+  --dark-bg: #0B1121;
+  --dark-950: #030712;
+}
+
+/* ===== Base Styles ===== */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply bg-dark-950 text-gray-200 font-body antialiased;
+  }
+
+  ::selection {
+    @apply bg-secondary/30 text-white;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-dark-950;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-secondary/30 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-secondary/50;
+  }
+
+  /* Focus styles for accessibility */
+  *:focus-visible {
+    @apply outline-2 outline-offset-2 outline-secondary ring-0;
+  }
+}
+
+/* ===== Component Layer ===== */
+@layer components {
+  /* Glass card effect */
+  .glass {
+    @apply bg-white/[0.03] backdrop-blur-xl border border-white/[0.08] rounded-2xl;
+  }
+
+  .glass-strong {
+    @apply bg-white/[0.06] backdrop-blur-2xl border border-white/[0.12] rounded-2xl;
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    @apply bg-gradient-to-r from-secondary via-accent to-secondary bg-clip-text text-transparent;
+    background-size: 200% auto;
+  }
+
+  .gradient-text-alt {
+    @apply bg-gradient-to-r from-white via-secondary to-accent bg-clip-text text-transparent;
+  }
+
+  /* Button styles */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-8 py-3.5 
+           bg-gradient-to-r from-secondary to-secondary/80 
+           text-white font-heading font-semibold text-sm tracking-wide
+           rounded-xl shadow-glow-sm
+           hover:shadow-glow hover:scale-[1.02] hover:from-secondary hover:to-blue-500
+           active:scale-[0.98]
+           transition-all duration-300 ease-out
+           focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary
+           disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-8 py-3.5
+           bg-transparent border-2 border-secondary/50 
+           text-secondary font-heading font-semibold text-sm tracking-wide
+           rounded-xl
+           hover:bg-secondary/10 hover:border-secondary hover:scale-[1.02]
+           active:scale-[0.98]
+           transition-all duration-300 ease-out
+           focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary;
+  }
+
+  .btn-accent {
+    @apply inline-flex items-center justify-center gap-2 px-8 py-3.5
+           bg-gradient-to-r from-accent to-accent/80
+           text-dark-950 font-heading font-semibold text-sm tracking-wide
+           rounded-xl shadow-glow-accent
+           hover:shadow-[0_0_35px_-5px_rgba(59,246,134,0.5)] hover:scale-[1.02]
+           active:scale-[0.98]
+           transition-all duration-300 ease-out;
+  }
+
+  /* Section container */
+  .section-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Grid pattern background */
+  .bg-grid {
+    background-image: 
+      linear-gradient(rgba(30, 150, 252, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(30, 150, 252, 0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  /* Dot pattern background */
+  .bg-dots {
+    background-image: radial-gradient(rgba(30, 150, 252, 0.15) 1px, transparent 1px);
+    background-size: 30px 30px;
+  }
+
+  /* Input styles */
+  .input-field {
+    @apply w-full px-5 py-3.5 
+           bg-white/[0.04] border border-white/[0.1] 
+           rounded-xl text-gray-200 placeholder:text-gray-500
+           focus:border-secondary/50 focus:bg-white/[0.06] focus:ring-1 focus:ring-secondary/30
+           transition-all duration-300
+           outline-none;
+  }
+}
+
+/* ===== Utility Layer ===== */
+@layer utilities {
+  /* Stagger delays for animations */
+  .stagger-1 { animation-delay: 0.1s; }
+  .stagger-2 { animation-delay: 0.2s; }
+  .stagger-3 { animation-delay: 0.3s; }
+  .stagger-4 { animation-delay: 0.4s; }
+  .stagger-5 { animation-delay: 0.5s; }
+  .stagger-6 { animation-delay: 0.6s; }
+
+  /* Animation initial state */
+  .animate-initial {
+    opacity: 0;
+  }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    .animate-initial {
+      opacity: 1 !important;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  /* Gradient border */
+  .gradient-border {
+    position: relative;
+  }
+  .gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(30, 150, 252, 0.5), rgba(59, 246, 134, 0.5));
+    -webkit-mask: 
+      linear-gradient(#fff 0 0) content-box, 
+      linear-gradient(#fff 0 0);
+    mask: 
+      linear-gradient(#fff 0 0) content-box, 
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  /* Text shadow glow */
+  .text-glow {
+    text-shadow: 0 0 20px rgba(30, 150, 252, 0.5);
+  }
+}
